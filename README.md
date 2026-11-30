@@ -2,7 +2,7 @@
 
 **[打开 Luna Lin 摄影作品集](https://277wwj.github.io/luna-light-journal/)** · [浏览摄影系列](https://277wwj.github.io/luna-light-journal/#work)
 
-点开首屏的任意照片，即可浏览它所属的人像、静物或街头光影系列。九张叠图在进入视野时自动展开，离开时收拢。
+九张叠图在进入视野时自动展开，离开时收拢。把鼠标移入叠图区可以看到取景十字线和坐标，悬停在照片上会显示四角对焦框与画面尺寸。点开照片即可浏览所属系列。
 
 [![摄影作品集首页，黑色背景上的橙光人像和摄影叠图](showcase/homepage.jpg)](https://277wwj.github.io/luna-light-journal/)
 
@@ -28,7 +28,9 @@
 
 ## 本地运行
 
-下载仓库后在浏览器中打开 `index.html`。商业空间设计版入口是 `interiors/index.html`。两版均使用原生 HTML、CSS 和 JavaScript，图片与字体随仓库提供。
+下载仓库后在浏览器中打开 `index.html`。商业空间设计版入口是 `interiors/index.html`。两版均为静态网站，脚本、图片与字体随仓库提供。
+
+摄影版的取景效果使用 React Bits 的 Crosshair 组件，通过 Preact 挂载到首屏叠图区。修改 `crosshair/` 里的组件后，在该目录执行 `npm ci` 和 `npm run build` 即可更新发布用脚本。
 
 ## 关于素材
 
