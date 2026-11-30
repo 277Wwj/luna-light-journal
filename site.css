@@ -30,6 +30,21 @@ button { font: inherit; cursor: pointer; }
 img { display: block; }
 :focus-visible { outline: 2px solid #ffe0a9; outline-offset: 4px; }
 ::selection { background: var(--orange); color: var(--ink); }
+#photography-crosshair {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
+}
+#photography-crosshair::backdrop { background: transparent; pointer-events: none; }
 .skip-link { position: fixed; left: 1rem; top: -5rem; background: var(--paper); color: var(--ink); padding: .7rem 1rem; z-index: 100; }
 .skip-link:focus { top: 1rem; }
 .masthead, .colophon, .film-rule { width: min(92%, 1200px); margin-inline: auto; }

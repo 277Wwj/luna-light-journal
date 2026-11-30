@@ -8,13 +8,13 @@
   <title>Luna Lin · 光的手记</title>
   <link rel="icon" href="assets/portrait.webp" type="image/webp">
   <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="site.css?viewfinder=page">
   <link rel="stylesheet" href="sections.css">
   <link rel="stylesheet" href="motion.css">
   <script defer src="sections.js?edition=photography"></script>
   <script defer src="motion.js"></script>
   <script defer src="navigation.js"></script>
-  <script defer src="assets/photography-crosshair.js"></script>
+  <script defer src="assets/photography-crosshair.js?viewfinder=page"></script>
 </head>
 <body id="top">
   <div class="chapter-wipe" hidden aria-hidden="true"></div>
@@ -38,7 +38,6 @@
           <button type="button" class="print print-linen" data-open-series="afterglow" data-photo="linen" aria-label="查看亚麻衬衫" aria-haspopup="dialog" aria-controls="series-dialog"><img src="assets/linen.webp" alt=""></button>
           <button type="button" class="print print-book" data-open-series="forms" data-photo="book" aria-label="查看午后书页" aria-haspopup="dialog" aria-controls="series-dialog"><img src="assets/book.webp" alt=""></button>
         </div>
-        <div id="photography-crosshair" aria-hidden="true" style="display: contents"></div>
       </div>
       <div class="hero-caption">
         <h1 id="intro-title" lang="en">Light, Lens <i>&amp; Luna.</i></h1>
@@ -141,5 +140,6 @@
     <div><span>Luna Lin <i>·</i> 光的手记</span><small>示例作品集，影像由 AI 生成。</small></div>
     <div class="edition-links"><a href="interiors/index.html">商业空间设计版</a> · <a href="#top">回到顶部</a></div>
   </footer>
+  <div id="photography-crosshair" aria-hidden="true"></div>
 </body>
 </html>

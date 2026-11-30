@@ -340,6 +340,13 @@ const Crosshair = ({
       if (next && settingsRef.current.targetEffect === 'glitch') state.glitch = 1;
     };
 
+    // The gallery or scrolling content can move under a stationary pointer.
+    const onPointerOver = event => {
+      if (!state.inside) return;
+      retarget(event.target);
+      wake();
+    };
+
     const enter = () => {
       if (!state.seen) {
         state.seen = true;
@@ -401,6 +408,7 @@ const Crosshair = ({
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     scope.addEventListener('pointermove', onMove);
+    scope.addEventListener('pointerover', onPointerOver);
     scope.addEventListener('pointerdown', onDown);
     window.addEventListener('pointerup', onUp);
     window.addEventListener('pointercancel', onUp);
@@ -417,6 +425,7 @@ const Crosshair = ({
       cancelAnimationFrame(raf);
       observer.disconnect();
       scope.removeEventListener('pointermove', onMove);
+      scope.removeEventListener('pointerover', onPointerOver);
       scope.removeEventListener('pointerdown', onDown);
       window.removeEventListener('pointerup', onUp);
       window.removeEventListener('pointercancel', onUp);
