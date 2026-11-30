@@ -1,37 +1,33 @@
 (() => {
   const albums = {
-    retail: {
-      title: "折光书店 / Fold Bookshop",
-      brief: "怎样让第一次来的读者找到方向，又能随时停下翻书？我把高书架留在周边，用一座钴蓝色陈列岛组织环形浏览路线。",
+    afterglow: {
+      title: "Afterglow · 余温",
       photos: [
-        { file: "retail-wide", caption: "低矮的陈列岛保留了入口到书架的视线。", alt: "浅橡木书架围合的书店，中央摆放钴蓝色陈列岛" },
-        { file: "retail-view", caption: "沿岛台绕行，两侧书架上的书逐段进入视野。", alt: "从浏览通道望向陈列岛和侧面的木质书架" },
-        { file: "retail-detail", caption: "半透明蓝板让日光穿过台沿，在浅木色上留下一层冷色。", alt: "钴蓝亚克力板与浅色橡木陈列面的材质细节" }
+        { file: "portrait", caption: "侧脸落进一片橙色里。", alt: "橙色背景中，暖光照在卷发人物的侧脸上" },
+        { file: "linen", caption: "人离开后，衣褶里还留着光。", alt: "一件浅色衬衣悬挂在日光下" },
+        { file: "shadow", caption: "一层薄幕，留下人的轮廓。", alt: "半透明帘幕背后的柔和人影" }
       ]
     },
-    dining: {
-      title: "炉间餐厅 / Hearth Dining",
-      brief: "客人想看见烹饪，出餐的人也需要顺畅通行。方案将铜面操作台放在中央，把用餐座位排在外围，中间留出连续的服务通道。",
+    forms: {
+      title: "Quiet forms · 静物",
       photos: [
-        { file: "dining-wide", caption: "中央操作台是视觉中心，从外围的餐桌也能看见备餐过程。", alt: "赤陶色墙面围合的餐厅，中央设有铜面烹饪台" },
-        { file: "dining-view", caption: "双人桌沿拱廊靠墙布置，卡座与料理台之间留给出餐通行。", alt: "赤陶拱廊下的双人卡座，右侧是铜面料理台" },
-        { file: "dining-detail", caption: "铜面映出暖光，旁边的抹灰墙把光线柔和地散开。", alt: "下午光线中的铜质台面与赤陶色抹灰材质" }
+        { file: "amber", caption: "光穿过玻璃，颜色落在桌面。", alt: "琥珀色玻璃瓶与清晰的投影" },
+        { file: "stairs", caption: "台阶让一道斜光转了弯。", alt: "浅色建筑楼梯上的斜光和阴影" },
+        { file: "book", caption: "午后的光停在摊开的那一页。", alt: "浅色床单上摊开的一本书" }
       ]
     },
-    office: {
-      title: "间序工作室 / Interval Studio",
-      brief: "共用工作室里，讨论与专注工作经常同时发生。半透明玻璃把两种活动分区，同时让光线穿过隔断，延伸到内侧工位。",
+    "blue-hour": {
+      title: "Last light · 日暮",
       photos: [
-        { file: "office-wide", caption: "共享工位聚在一起，讨论区隔着一层透光玻璃。", alt: "带共享工作台、半透明玻璃隔断和橄榄绿饰面的工作室" },
-        { file: "office-view", caption: "经过隔断时能感知另一侧的人影，坐下来又有自己的视野。", alt: "工作区与半透明玻璃隔断相邻的空间" },
-        { file: "office-detail", caption: "条纹玻璃柔化桌边视线，橄榄绿毡垫给拉丝金属桌面增加了触感。", alt: "条纹玻璃与拉丝金属台面相接，台面放有橄榄绿色毡垫" }
+        { file: "street", caption: "快门慢了一拍，街道动了起来。", alt: "黄昏街道上，骑车人的轮廓带着动态模糊" },
+        { file: "coast", caption: "只剩下一条横线时，天色正好。", alt: "青蓝色的海面和远处的地平线" },
+        { file: "dusk", caption: "天色在屋顶上慢慢冷下来。", alt: "屋顶上方粉蓝色的暮空" }
       ]
     }
   };
 
   const dialog = document.getElementById("series-dialog");
   const title = document.getElementById("series-dialog-title");
-  const brief = dialog.querySelector(".reader-brief");
   const photo = dialog.querySelector(".reader-image");
   const position = dialog.querySelector(".reader-position");
   const description = dialog.querySelector(".reader-description");
@@ -121,7 +117,6 @@
       dialogMotion?.cancel();
       const origin = trigger.querySelector("img").getBoundingClientRect();
       title.textContent = currentAlbum.title;
-      if (brief) brief.textContent = currentAlbum.brief;
       const preferredPhoto = currentAlbum.photos.findIndex(frame => frame.file === trigger.dataset.photo);
       showPhoto(Math.max(0, preferredPhoto));
       dialog.showModal();

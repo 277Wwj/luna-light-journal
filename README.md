@@ -1,10 +1,18 @@
-# 林岑 · 商业空间设计
+# 光的手记 · Luna Light Journal
 
-商业空间设计师的个人作品集。点选首屏的空间图，或从案例列表进入项目，可查看每个方案的设计问题、空间回应和三张概念图。
+**[打开 Luna Lin 摄影作品集](https://277wwj.github.io/luna-light-journal/)** · [浏览摄影系列](https://277wwj.github.io/luna-light-journal/#work)
 
-**[打开商业空间设计版](https://277wwj.github.io/luna-light-journal/)** · [浏览空间案例](https://277wwj.github.io/luna-light-journal/#work) · [查看上一版摄影作品集](https://277wwj.github.io/luna-light-journal/photography/)
+点开首屏的任意照片，即可浏览它所属的人像、静物或街头光影系列。九张叠图在进入视野时自动展开，离开时收拢。
 
-[![林岑商业空间设计作品集首屏，钴蓝色书店、陶土色餐厅与办公工作室的空间图叠放展开](showcase/spatial-design.jpg)](https://277wwj.github.io/luna-light-journal/)
+[![摄影作品集首页，黑色背景上的橙光人像和摄影叠图](showcase/homepage.jpg)](https://277wwj.github.io/luna-light-journal/)
+
+## 林岑 · 商业空间设计
+
+**[打开商业空间设计版](https://277wwj.github.io/luna-light-journal/interiors/)** · [浏览空间案例](https://277wwj.github.io/luna-light-journal/interiors/#work)
+
+商业空间设计师的独立作品集，收录三个概念方案。点选图片可查看设计问题、空间回应与材料细节。
+
+[![商业空间设计作品集首页，浅色背景上展示书店、餐厅与办公空间概念图](showcase/spatial-design.jpg)](https://277wwj.github.io/luna-light-journal/interiors/)
 
 ## 空间案例
 
@@ -20,7 +28,7 @@
 
 ## 本地运行
 
-下载仓库后在浏览器中打开 `index.html`。摄影版入口是 `photography/index.html`。两版均使用原生 HTML、CSS 和 JavaScript，图片与字体随仓库提供。
+下载仓库后在浏览器中打开 `index.html`。商业空间设计版入口是 `interiors/index.html`。两版均使用原生 HTML、CSS 和 JavaScript，图片与字体随仓库提供。
 
 ## 关于素材
 

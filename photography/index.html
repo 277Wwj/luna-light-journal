@@ -2,142 +2,16 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0a0a09">
-  <meta name="description" content="光的手记，Luna Lin 的人像、静物与城市光影作品集。">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Luna Lin · 光的手记</title>
-  <link rel="icon" href="../assets/portrait.webp" type="image/webp">
-  <link rel="preload" href="../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="../sections.css">
-  <link rel="stylesheet" href="../motion.css">
-  <script defer src="sections.js"></script>
-  <script defer src="../motion.js"></script>
-  <script defer src="../navigation.js"></script>
+  <link rel="canonical" href="https://277wwj.github.io/luna-light-journal/">
+  <script>
+    const home = new URL(location.protocol === "file:" ? "../index.html" : "../", location.href);
+    home.search = location.search;
+    home.hash = location.hash;
+    location.replace(home.href);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0; url=../index.html"></noscript>
 </head>
-<body id="top">
-  <div class="chapter-wipe" hidden aria-hidden="true"></div>
-  <a class="skip-link" href="#work">跳到精选作品</a>
-  <header class="masthead">
-    <a class="signature" href="#top" aria-label="Luna Lin 首页"><span class="sunmark" aria-hidden="true">✳</span> LUNA LIN</a>
-    <nav aria-label="主导航"><a href="#about">关于我</a><a href="#work">作品</a><a href="#services">拍摄服务</a></nav>
-  </header>
-  <main>
-    <section class="hero" aria-labelledby="intro-title">
-      <div class="hero-stage">
-        <div class="framing" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="photo-stack" role="group" aria-label="摄影作品，选择照片浏览所属系列">
-          <button type="button" class="print print-coast" data-open-series="blue-hour" data-photo="coast" aria-label="查看海平线" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/coast.webp" alt=""></button>
-          <button type="button" class="print print-shadow" data-open-series="afterglow" data-photo="shadow" aria-label="查看薄幕人影" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/shadow.webp" alt=""></button>
-          <button type="button" class="print print-dusk" data-open-series="blue-hour" data-photo="dusk" aria-label="查看暮色屋顶" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/dusk.webp" alt=""></button>
-          <button type="button" class="print print-street" data-open-series="blue-hour" data-photo="street" aria-label="查看街头骑行" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/street.webp" alt=""></button>
-          <button type="button" class="print print-stairs" data-open-series="forms" data-photo="stairs" aria-label="查看日光阶梯" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/stairs.webp" alt=""></button>
-          <button type="button" class="print print-amber" data-open-series="forms" data-photo="amber" aria-label="查看琥珀瓶" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/amber.webp" alt=""></button>
-          <button type="button" class="print print-portrait" data-open-series="afterglow" data-photo="portrait" aria-label="查看橙光人像" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/portrait.webp" fetchpriority="high" alt=""></button>
-          <button type="button" class="print print-linen" data-open-series="afterglow" data-photo="linen" aria-label="查看亚麻衬衫" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/linen.webp" alt=""></button>
-          <button type="button" class="print print-book" data-open-series="forms" data-photo="book" aria-label="查看午后书页" aria-haspopup="dialog" aria-controls="series-dialog"><img src="../assets/book.webp" alt=""></button>
-        </div>
-      </div>
-      <div class="hero-caption">
-        <h1 id="intro-title" lang="en">Light, Lens <i>&amp; Luna.</i></h1>
-        <p>我是 Luna Lin，用镜头收集人、物和街角的光。</p>
-        <a class="work-link" href="#work">浏览作品</a>
-      </div>
-    </section>
-    <div class="film-rule" aria-hidden="true"><span></span></div>
-    <section class="journal-section journal-about" id="about" aria-labelledby="about-title" tabindex="-1">
-  <div class="journal-wrap">
-    <header class="journal-heading">
-      <h2 id="about-title" lang="en">(About me)</h2>
-      <p>关于我</p>
-    </header>
-    <div class="about-spread">
-      <article class="about-tile about-note">
-        <p class="note-title" lang="en">Light moves.<br><em>I follow.</em></p>
-        <p class="about-voice">我是 Luna。喜欢等一束光穿过房间，也喜欢在街头跟着影子走一段路。</p>
-        <span class="note-dots" aria-hidden="true"></span>
-      </article>
-      <article class="about-tile about-field">
-        <img src="../assets/stairs.webp" alt="斜射的日光落在浅色楼梯上" loading="lazy" width="512" height="512">
-        <dl>
-          <div><dt>拍摄对象</dt><dd>人、街道与日常物件</dd></div>
-          <div><dt>喜欢的光</dt><dd>斜射的午后日光</dd></div>
-        </dl>
-      </article>
-      <article class="about-tile about-frame">
-        <p class="frame-title" lang="en">Through<br><em>my viewfinder.</em></p>
-        <figure>
-          <img src="../assets/coast.webp" alt="傍晚海面的一道水平线" loading="lazy" width="512" height="512">
-          <span class="focus-mark" aria-hidden="true"></span>
-        </figure>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="journal-section journal-work" id="work" aria-labelledby="work-title" tabindex="-1">
-  <div class="journal-wrap">
-    <header class="journal-heading">
-      <h2 id="work-title" lang="en">Selected <em>work.</em></h2>
-      <p>精选作品</p>
-    </header>
-    <div class="series-shelf">
-      <button class="series-cover" type="button" data-open-series="afterglow" aria-haspopup="dialog" aria-controls="series-dialog">
-        <span class="series-image"><img src="../assets/portrait.webp" alt="暖光中的侧面人像" loading="lazy" width="512" height="512"></span>
-        <span class="series-caption"><span><span lang="en">Afterglow</span><small>余温 · 人像习作</small></span><span class="series-open" aria-hidden="true">＋</span></span>
-      </button>
-      <button class="series-cover" type="button" data-open-series="forms" aria-haspopup="dialog" aria-controls="series-dialog">
-        <span class="series-image"><img src="../assets/amber.webp" alt="斜光中投下影子的琥珀色玻璃瓶" loading="lazy" width="512" height="512"></span>
-        <span class="series-caption"><span><span lang="en">Quiet forms</span><small>静物 · 光的轮廓</small></span><span class="series-open" aria-hidden="true">＋</span></span>
-      </button>
-      <button class="series-cover" type="button" data-open-series="blue-hour" aria-haspopup="dialog" aria-controls="series-dialog">
-        <span class="series-image"><img src="../assets/street.webp" alt="骑车人穿过黄昏的街道" loading="lazy" width="512" height="512"></span>
-        <span class="series-caption"><span><span lang="en">Last light</span><small>日暮 · 城市漫游</small></span><span class="series-open" aria-hidden="true">＋</span></span>
-      </button>
-    </div>
-  </div>
-</section>
-
-<dialog class="series-dialog" id="series-dialog" aria-labelledby="series-dialog-title">
-  <div class="series-reader">
-    <header>
-      <h2 id="series-dialog-title"></h2>
-      <button class="reader-close" type="button" aria-label="关闭作品查看器" autofocus>关闭 <span aria-hidden="true">×</span></button>
-    </header>
-    <figure><img class="reader-image" alt=""></figure>
-    <div class="reader-controls">
-      <div class="reader-caption" aria-live="polite" aria-atomic="true"><span class="reader-position"></span><span class="reader-description"></span></div>
-      <div class="reader-arrows">
-        <button type="button" data-reader-step="-1" aria-label="上一张作品">‹</button>
-        <button type="button" data-reader-step="1" aria-label="下一张作品">›</button>
-      </div>
-    </div>
-  </div>
-</dialog>
-
-<section class="journal-services" id="services" aria-labelledby="services-title" tabindex="-1">
-  <div class="journal-wrap">
-    <header class="services-heading"><h2 id="services-title">拍摄服务</h2></header>
-    <div class="service-rack" role="tablist" aria-label="拍摄服务类型">
-      <button type="button" role="tab" id="tab-portraits" aria-controls="panel-portraits" aria-selected="true"><span lang="en">Portraits</span><small>人像拍摄</small></button>
-      <button type="button" role="tab" id="tab-objects" aria-controls="panel-objects" aria-selected="false" tabindex="-1"><span lang="en">Still life</span><small>静物摄影</small></button>
-      <button type="button" role="tab" id="tab-stories" aria-controls="panel-stories" aria-selected="false" tabindex="-1"><span lang="en">Visual stories</span><small>专题影像</small></button>
-    </div>
-    <div class="service-description" id="panel-portraits" role="tabpanel" aria-labelledby="tab-portraits" tabindex="0">
-      <p lang="en">Portraits.</p><span>以自然光和简单的布景，为人像留下呼吸的空间。</span>
-    </div>
-    <div class="service-description" id="panel-objects" role="tabpanel" aria-labelledby="tab-objects" tabindex="0" hidden>
-      <p lang="en">Still life.</p><span>从材质、反光与阴影入手，为物件拍摄一组静物。</span>
-    </div>
-    <div class="service-description" id="panel-stories" role="tabpanel" aria-labelledby="tab-stories" tabindex="0" hidden>
-      <p lang="en">Visual stories.</p><span>沿着一个地点或一个主题，拍成一段连贯的影像故事。</span>
-    </div>
-  </div>
-</section>
-  </main>
-  <footer class="colophon">
-    <div><span>Luna Lin <i>·</i> 光的手记</span><small>示例作品集，影像由 AI 生成。</small></div>
-    <div class="edition-links"><a href="../index.html">空间设计版</a> · <a href="#top">回到顶部</a></div>
-  </footer>
-</body>
+<body><a href="../index.html">打开摄影作品集《光的手记》</a></body>
 </html>
