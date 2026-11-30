@@ -1,0 +1,28 @@
+body { isolation: isolate; }
+
+#photography-prism {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .68;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--ink) url("../assets/photography-prism-still.webp") center / cover no-repeat;
+}
+
+.prism, .prism-canvas { width: 100%; height: 100%; }
+.prism {
+  position: relative;
+  overflow: hidden;
+  background: var(--ink);
+  opacity: 0;
+}
+.prism[data-ready="true"] { opacity: 1; }
+.prism-canvas { position: absolute; inset: 0; display: block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .prism { transition: opacity .7s ease-out; }
+}
+
+.journal-services { background-color: rgb(255 103 27 / 89%); }
+.series-dialog::backdrop { background-color: rgb(4 4 3 / 72%); }

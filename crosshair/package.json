@@ -2,7 +2,7 @@
   "name": "luna-photography-crosshair",
   "private": true,
   "scripts": {
-    "build": "esbuild mount.jsx --bundle --jsx=automatic --jsx-import-source=preact --alias:react=preact/compat --target=es2020 --minify --outfile=../assets/photography-crosshair.js"
+    "build": "esbuild photography-crosshair=mount.jsx photography-prism=prism-mount.jsx --bundle --jsx=automatic --jsx-import-source=preact --alias:react=preact/compat --target=es2020 --minify --outdir=../assets"
   },
   "dependencies": {
     "preact": "^10.0.0"

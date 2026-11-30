@@ -1,4 +1,5 @@
 (() => {
+  const albumAssets = new URL("assets/", document.currentScript.src);
   const albums = {
     afterglow: {
       title: "Afterglow · 余温",
@@ -61,7 +62,7 @@
     const count = currentAlbum.photos.length;
     currentIndex = (index + count) % count;
     const frame = currentAlbum.photos[currentIndex];
-    photo.src = "assets/" + frame.file + ".webp";
+    photo.src = new URL(frame.file + ".webp", albumAssets).href;
     photo.alt = frame.alt;
     position.textContent = (currentIndex + 1) + " / " + count;
     description.textContent = frame.caption;

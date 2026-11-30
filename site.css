@@ -115,6 +115,7 @@ img { display: block; }
 .colophon { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 2rem 0; color: #bcbab4; font-size: .875rem; }
 .colophon i { color: var(--orange); }
 .colophon small { display: block; margin-top: .25rem; color: #a49f98; font-size: .8rem; }
+.photography-footer { flex-wrap: wrap; }
 @media (max-width: 650px) {
   .masthead { min-height: 62px; }
   .masthead nav { gap: 1rem; }
