@@ -14,10 +14,23 @@ if (prism) {
       scale={3}
       colors={['#737373']}
       glow={1}
+      intro={false}
       interactive
     />,
     prism
   );
-  syncPrism();
-  motion.addEventListener('change', syncPrism);
+  function startPrism() {
+    if (document.hidden) {
+      document.addEventListener('visibilitychange', startPrism, { once: true });
+      return;
+    }
+    syncPrism();
+    motion.addEventListener('change', syncPrism);
+  }
+  // Keep shader compilation off the opening sequence; the matching still is already painted.
+  if (document.documentElement.classList.contains('prism-opening')) {
+    window.setTimeout(startPrism, 2850);
+  } else {
+    startPrism();
+  }
 }

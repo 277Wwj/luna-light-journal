@@ -8,15 +8,24 @@
   <title>Luna Lin · 光的手记 · 棱镜版</title>
   <link rel="icon" href="../assets/portrait.webp" type="image/webp">
   <link rel="preload" href="../assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    if ((!location.hash || location.hash === '#top') && !document.hidden &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+      document.documentElement.classList.add('prism-opening');
+    }
+  </script>
   <link rel="stylesheet" href="../site.css?edition=backgrounds">
   <link rel="stylesheet" href="../sections.css">
-  <link rel="stylesheet" href="../motion.css">
   <link rel="stylesheet" href="../specular.css?scope=selected">
-  <link rel="stylesheet" href="prism.css">
+  <link rel="stylesheet" href="prism.css?edition=motion">
+  <link rel="stylesheet" href="opening.css">
+  <link rel="stylesheet" href="chapters.css">
+  <script defer src="opening.js"></script>
+  <script defer src="chapters.js"></script>
   <script defer src="../sections.js?edition=prism"></script>
-  <script defer src="../motion.js"></script>
   <script defer src="../navigation.js"></script>
-  <script defer src="../assets/photography-prism.js"></script>
+  <script defer src="../assets/photography-prism.js?edition=motion"></script>
   <script defer src="../specular-renderer.js"></script>
   <script defer src="../specular.js?scope=selected"></script>
 </head>
@@ -45,7 +54,7 @@
         </div>
       </div>
       <div class="hero-caption">
-        <h1 id="intro-title" lang="en">Light, Lens <i>&amp; Luna.</i></h1>
+        <h1 id="intro-title" lang="en"><span class="opening-word"><span>Light,</span></span> <span class="opening-word"><span>Lens</span></span> <span class="opening-word"><i>&amp; Luna.</i></span></h1>
         <p>我是 Luna Lin，用镜头收集人、物和街角的光。</p>
         <a class="work-link" data-specular href="#work">浏览作品</a>
       </div>
@@ -123,7 +132,10 @@
 
 <section class="journal-services" id="services" aria-labelledby="services-title" tabindex="-1">
   <div class="journal-wrap">
-    <header class="services-heading"><h2 id="services-title">拍摄服务</h2></header>
+    <header class="journal-heading services-heading">
+      <h2 id="services-title" lang="en">Services.</h2>
+      <p>拍摄服务</p>
+    </header>
     <div class="service-rack" role="tablist" aria-label="拍摄服务类型">
       <button type="button" role="tab" id="tab-portraits" aria-controls="panel-portraits" aria-selected="true"><span lang="en">Portraits</span><small>人像拍摄</small></button>
       <button type="button" role="tab" id="tab-objects" aria-controls="panel-objects" aria-selected="false" tabindex="-1"><span lang="en">Still life</span><small>静物摄影</small></button>

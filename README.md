@@ -8,6 +8,8 @@
 
 棱镜版以缓慢旋转的银灰色光面衬托照片，移动指针可改变棱镜的倾角。两个版本的页脚都可以切换背景。星空版发布时的完整源码与素材已归档在 [galaxy-v1](https://github.com/277Wwj/luna-light-journal/tree/galaxy-v1)。
 
+棱镜版的开场从一道窄光开始，随后展开照片，分三拍揭开标题。滚动时，章节标题先入场，卡片与图片依次跟进。开启“减少动态效果”可直接阅读。[观看约 15 秒的动效实录](https://277wwj.github.io/luna-light-journal/showcase/prism-motion.mp4)
+
 [![棱镜背景版首页，银灰色折光衬托橙色人像](showcase/prism.jpg)](https://277wwj.github.io/luna-light-journal/prism/)
 
 ## 林岑 · 商业空间设计

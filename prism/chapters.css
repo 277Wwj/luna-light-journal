@@ -1,0 +1,80 @@
+.chapter-heading-ink { display: inline-block; }
+.service-rack { --lift-ease: cubic-bezier(.19,.78,.18,1); }
+.about-frame figure { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .journal-section, .journal-services {
+    --editorial-ease: cubic-bezier(.16,.76,.16,1);
+  }
+
+  .journal-heading[data-entrance] h2 {
+    clip-path: inset(-.16em -.17em -.15em);
+  }
+  [data-entrance="waiting"] { opacity: 0; }
+  .journal-heading[data-entrance="playing"] .chapter-heading-ink {
+    transform-origin: 2% 100%;
+    animation: chapter-headline 1.35s var(--editorial-ease) backwards;
+  }
+  .journal-heading[data-entrance="playing"] > p {
+    animation: chapter-label .84s var(--editorial-ease) .24s backwards;
+  }
+
+  .about-tile[data-entrance="playing"],
+  .series-cover[data-entrance="playing"] {
+    animation: chapter-card 1.35s var(--editorial-ease) var(--entrance-delay, 0ms) backwards;
+  }
+  .about-tile[data-entrance="playing"] img,
+  .series-cover[data-entrance="playing"] img {
+    animation: chapter-image 1.35s var(--editorial-ease) var(--entrance-delay, 0ms) backwards;
+  }
+  .series-cover[data-entrance="playing"] .series-caption {
+    animation: chapter-caption .85s var(--editorial-ease) calc(var(--entrance-delay, 0ms) + .35s) backwards;
+  }
+  .service-rack button[data-entrance="playing"] {
+    animation: chapter-tab 1.24s var(--editorial-ease) var(--entrance-delay, 0ms) backwards;
+  }
+
+  /* Keep the service descriptions on the same beat as the section title on first arrival. */
+  .service-description:not([hidden]) { animation: none; }
+  .journal-services:has(.journal-heading[data-entrance="waiting"]) .service-description {
+    opacity: 0;
+  }
+  .service-description:not([hidden]) p {
+    animation: chapter-caption .68s var(--editorial-ease) backwards;
+  }
+  .journal-services:has(.journal-heading[data-entrance="playing"]) .service-description:not([hidden]) {
+    animation: chapter-label .78s var(--editorial-ease) .48s backwards;
+  }
+  .focus-mark {
+    transform: translateX(var(--focus-x, 0px));
+    transition: transform .38s var(--editorial-ease);
+  }
+}
+
+@keyframes chapter-headline {
+  from { transform: translate3d(-.24em,1.27em,0) rotate(5deg) skewX(-9deg) scaleY(.55); }
+  to { transform: none; }
+}
+@keyframes chapter-label {
+  from { clip-path: inset(0 100% 0 0); transform: translateX(1.2rem); }
+  to { clip-path: inset(-3px); transform: none; }
+}
+@keyframes chapter-card {
+  from {
+    transform: translate3d(0,clamp(3.5rem,7vw,6.5rem),0);
+    clip-path: inset(0 3% 100% 3%);
+  }
+  to { transform: none; clip-path: inset(0); }
+}
+@keyframes chapter-image {
+  from { translate: 0 -4%; scale: 1.16; }
+  to { translate: 0 0; scale: 1; }
+}
+@keyframes chapter-caption {
+  from { clip-path: inset(0 0 100%); transform: translateY(.85em); }
+  to { clip-path: inset(-4px); transform: none; }
+}
+@keyframes chapter-tab {
+  from { transform: translate3d(0,115%,0); }
+  to { transform: none; }
+}

@@ -26,3 +26,28 @@ body { isolation: isolate; }
 
 .journal-services { background-color: rgb(255 103 27 / 89%); }
 .series-dialog::backdrop { background-color: rgb(4 4 3 / 72%); }
+
+.chapter-wipe {
+  position: fixed;
+  inset: -2px 0;
+  z-index: 90;
+  pointer-events: none;
+  background: #191714;
+  border-block: 2px solid var(--orange);
+}
+html.chapter-switching { scroll-behavior: auto; }
+
+.services-heading {
+  text-align: left;
+  border-bottom: 1px solid rgb(22 19 14 / 40%);
+  padding-bottom: 1.2rem;
+  margin-bottom: clamp(2rem, 6vw, 5.5rem);
+}
+.services-heading h2 {
+  margin: 0;
+  font: 400 clamp(3.8rem, 7.4vw, 7rem)/.95 var(--serif);
+  letter-spacing: -.045em;
+}
+@media (max-width: 420px) {
+  .services-heading h2 { font-size: 3.3rem; }
+}

@@ -1,0 +1,116 @@
+.opening-word, .opening-word > * { display: inline-block; }
+.opening-word { white-space: nowrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --opening-ease: cubic-bezier(.16, .72, .18, 1);
+    --print-ease: cubic-bezier(.22, .68, .14, 1);
+  }
+
+  /* Offsets are relative to the size of each print, gathering the sheets at the portrait. */
+  .print-coast  { --gather-x: 22%; --gather-y: 58%; --yaw: -7deg; --unfold-at: .64s; }
+  .print-shadow { --gather-x: -27%; --gather-y: -53%; --yaw: 5deg; --unfold-at: .67s; }
+  .print-dusk   { --gather-x: 142%; --gather-y: -33%; --yaw: -8deg; --unfold-at: .72s; }
+  .print-street { --gather-x: 102%; --gather-y: 26%; --yaw: -8deg; --unfold-at: .51s; }
+  .print-stairs { --gather-x: -92%; --gather-y: 40%; --yaw: 7deg; --unfold-at: .59s; }
+  .print-amber  { --gather-x: -102%; --gather-y: -77%; --yaw: 6deg; --unfold-at: .75s; }
+  .print-linen  { --gather-x: 91%; --gather-y: -67%; --yaw: -6deg; --unfold-at: .84s; }
+  .print-book   { --gather-x: -113%; --gather-y: -18%; --yaw: 8deg; --unfold-at: .93s; }
+  .hero-stage { perspective: 1200px; }
+  .hero-stage .print {
+    --fold: translate(var(--gather-x, 0%), var(--gather-y, 0%)) rotate(var(--yaw, 0deg)) scale(.84);
+    transition: transform 1.12s var(--print-ease) var(--delay, 0s), translate .25s ease, box-shadow .25s ease;
+  }
+  .hero-stage .photo-stack { transition: transform 1s var(--print-ease); }
+  .hero-stage[data-stack="folded"] .photo-stack {
+    transform: rotateY(-16deg) rotateX(5deg) scale(.88);
+    transition-duration: .65s;
+  }
+  .hero-stage[data-stack="folded"] .print {
+    transform: var(--fold);
+    transition-delay: 0s;
+    transition-duration: .65s, .25s, .25s;
+  }
+
+  .prism-opening .signature {
+    animation: opening-signature 1.05s var(--opening-ease) backwards;
+  }
+  .prism-opening .sunmark { animation: opening-index 1.2s var(--opening-ease) backwards; }
+  .prism-opening .masthead nav a {
+    animation: opening-caption .92s var(--opening-ease) .16s backwards;
+  }
+  .prism-opening .masthead nav a:nth-child(2) { animation-delay: .24s; }
+  .prism-opening .masthead nav a:nth-child(3) { animation-delay: .32s; }
+  .prism-opening .framing { animation: opening-register 1.45s var(--opening-ease) backwards; }
+  .prism-opening .print-portrait {
+    animation: opening-aperture 1.35s cubic-bezier(.39, .01, .14, 1) backwards;
+  }
+  .prism-opening .print-portrait img {
+    animation: opening-exposure 1.7s var(--print-ease) backwards;
+  }
+  .prism-opening .print:not(.print-portrait) {
+    animation: opening-sheets 1.42s var(--print-ease) var(--unfold-at) backwards;
+  }
+  .prism-opening .opening-word {
+    clip-path: inset(-.13em -.15em -.2em);
+  }
+  .prism-opening .opening-word > * {
+    transform-origin: 30% 100%;
+    animation: opening-title 1.42s var(--opening-ease) 1.04s backwards;
+  }
+  .prism-opening .opening-word:nth-child(2) > * { animation-delay: 1.18s; }
+  .prism-opening .opening-word:nth-child(3) > * { animation-delay: 1.32s; }
+  .prism-opening .hero-caption p {
+    animation: opening-caption 1s var(--opening-ease) 1.72s backwards;
+  }
+  .prism-opening .work-link {
+    animation: opening-action .85s var(--opening-ease) 1.97s backwards;
+  }
+  .prism-opening .film-rule {
+    transform-origin: center;
+    animation: opening-register-line 1.25s var(--opening-ease) 1.65s backwards;
+  }
+  .prism-opening :is(.masthead a, .print, .work-link):focus-visible { animation: none; }
+}
+
+@keyframes opening-signature {
+  from { clip-path: inset(0 85% 0 0); transform: translateX(-.35rem); }
+  to { clip-path: inset(-10% -10%); transform: none; }
+}
+@keyframes opening-index {
+  from { transform: rotate(-90deg) scale(.6); }
+  to { transform: none; }
+}
+@keyframes opening-register {
+  from { transform: scale(.36, .065); }
+  to { transform: none; }
+}
+@keyframes opening-aperture {
+  from { clip-path: inset(49% 8% 49% 8%); transform: translateY(4%) rotate(-4deg) scale(1.12); }
+  to { clip-path: inset(0 round 5px); transform: none; }
+}
+@keyframes opening-exposure {
+  from { transform: scale(1.22) translateY(3%); }
+  to { transform: none; }
+}
+@keyframes opening-sheets {
+  from { transform: var(--fold); clip-path: inset(49.95% 8% 50% 8%); }
+  32% { clip-path: inset(3% 0 2% round 5px); }
+  to { transform: none; clip-path: inset(0 round 5px); }
+}
+@keyframes opening-title {
+  from { transform: translate(5%, 142%) skewY(7deg) scale(.82, .52); }
+  to { transform: none; }
+}
+@keyframes opening-caption {
+  from { transform: translateY(.95em); clip-path: inset(0 0 100%); }
+  to { transform: none; clip-path: inset(-10%); }
+}
+@keyframes opening-action {
+  from { transform: translateY(16px); clip-path: inset(0 50%); }
+  to { transform: none; clip-path: inset(-10%); }
+}
+@keyframes opening-register-line {
+  from { transform: scaleX(.02); }
+  to { transform: none; }
+}
