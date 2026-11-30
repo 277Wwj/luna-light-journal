@@ -3,19 +3,18 @@
   isolation: isolate;
 }
 
-.masthead, .colophon {
+.colophon {
   overflow-x: clip;
   overflow-clip-margin: min(3.9vw, 15px);
 }
 
-.masthead .specular-control,
 .colophon .specular-control {
   padding-inline: .4rem;
   margin-inline: -.4rem;
   border-radius: 4px;
 }
 
-.work-link, .series-reader button { --specular-border: 1px; }
+.work-link, .series-open { --specular-border: 1px; }
 
 .specular-light {
   position: absolute;
@@ -47,24 +46,8 @@
   opacity: var(--specular-level, .35);
 }
 
-/* The service cards rise along a sloping top edge and extend below the section. */
-.service-rack button > .specular-light,
-.specular-fallback .service-rack button.specular-control::after {
-  --edge-rise: calc((var(--specular-height, 9rem) + 1rem + var(--card-lift) + 2px) * .26);
-  transform: translateY(calc(var(--shift) - 1rem + var(--edge-rise) / 2))
-    skewY(atan2(calc(-1 * var(--edge-rise)), var(--specular-width, 15rem)));
-  transition: transform .62s var(--lift-ease);
-  clip-path: inset(0 0 5% 0);
-}
-
 @media (prefers-reduced-motion: no-preference) {
   :where(.specular-control:not(:disabled)):active { scale: .97; }
-  :where(.print, .series-cover, .service-rack button):active { scale: .99; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .service-rack button > .specular-light,
-  .specular-fallback .service-rack button.specular-control::after { transition: none; }
 }
 
 @media (forced-colors: active) {

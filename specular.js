@@ -36,10 +36,6 @@
       item.radius = Math.min(pixels || 0, item.width / 2, item.height / 2);
       item.rest = factory.restSpot(item.width, item.height, item.radius);
       if (item.spot === null) item.spot = item.rest;
-      if (entry.target.matches('.service-rack button')) {
-        entry.target.style.setProperty('--specular-width', item.width + 'px');
-        entry.target.style.setProperty('--specular-height', item.height + 'px');
-      }
       item.dirty = true;
     }
     wake();
@@ -61,7 +57,7 @@
     wake();
   });
 
-  for (const host of document.querySelectorAll('button, a[href]')) {
+  for (const host of document.querySelectorAll('[data-specular]')) {
     const canvas = document.createElement('canvas');
     canvas.className = 'specular-light';
     canvas.setAttribute('aria-hidden', 'true');
@@ -71,7 +67,7 @@
     const item = {
       host, canvas, width: 0, height: 0, radius: 0, spot: null, rest: null,
       level: idle, press: 0, dirty: true,
-      print: host.classList.contains('print'), inReader: dialog.contains(host)
+      action: host.closest('button, a[href]')
     };
     controls.set(host, item);
     sizes.observe(host);
@@ -97,18 +93,16 @@
     const snap = reducedMotion.matches;
     const turn = snap ? 1 : 1 - Math.exp(-dt * 8);
     const brighten = snap ? 1 : 1 - Math.exp(-dt * 7);
-    const touched = pointer.known && document.elementFromPoint(pointer.x, pointer.y)?.closest('.specular-control');
     const focus = document.activeElement?.matches(':focus-visible') ? document.activeElement : null;
     let moving = false;
 
     for (const item of visible) {
       if (!item.width || !item.height) continue;
       const { host, width, height, radius } = item;
-      const enabled = !host.matches(':disabled') && (!dialog.open || item.inReader);
+      const enabled = !dialog.open && !item.action.matches(':disabled');
       let spot = item.rest;
-      let level = enabled && focus === host ? 1 : idle;
-      // Overlapping photo buttons share the pointer, but only the top print receives light.
-      if (enabled && pointer.known && (!item.print || touched === host)) {
+      let level = enabled && focus === item.action ? 1 : idle;
+      if (enabled && pointer.known) {
         const bounds = host.getBoundingClientRect();
         if (bounds.width && bounds.height) {
           const x = (pointer.x - bounds.left) * width / bounds.width;
@@ -129,8 +123,7 @@
       item.spot -= Math.floor(item.spot);
       item.level += (level - item.level) * brighten;
       item.press = snap || !enabled || item.press < 0.002 ? 0 : item.press * Math.exp(-dt * 5);
-      // Large portfolio covers need fewer backing pixels than a compact text button.
-      item.ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt(700000 / (width * height)));
+      item.ratio = Math.min(devicePixelRatio || 1, 2);
       paint(item);
       item.dirty = false;
       if (!snap && settling) moving = true;
@@ -152,9 +145,9 @@
     wake();
   }
 
-  function press(target) {
-    const item = controls.get(target.closest?.('.specular-control'));
-    if (!item || item.host.matches(':disabled') || reducedMotion.matches) return;
+  function press(host) {
+    const item = controls.get(host);
+    if (!item || item.action.matches(':disabled') || reducedMotion.matches) return;
     item.press = 1;
     wake();
   }
@@ -163,7 +156,7 @@
   window.addEventListener('pointerdown', event => {
     if (!event.isPrimary || event.button !== 0) return;
     track(event);
-    press(event.target);
+    press(event.target.closest?.('[data-specular]'));
   }, { passive: true });
   window.addEventListener('pointerup', event => {
     if (event.isPrimary && event.pointerType !== 'mouse') release();
@@ -173,7 +166,10 @@
   window.addEventListener('blur', release);
   window.addEventListener('keydown', event => {
     release();
-    if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) press(event.target);
+    if (!event.repeat && (event.key === 'Enter' || event.key === ' ')) {
+      const action = event.target.closest?.('button, a[href]');
+      if (action) press(action.matches('[data-specular]') ? action : action.querySelector('[data-specular]'));
+    }
   });
   document.addEventListener('focusin', wake);
   document.addEventListener('focusout', wake);

@@ -11,13 +11,13 @@
   <link rel="stylesheet" href="site.css?viewfinder=page">
   <link rel="stylesheet" href="sections.css">
   <link rel="stylesheet" href="motion.css">
-  <link rel="stylesheet" href="specular.css">
+  <link rel="stylesheet" href="specular.css?scope=selected">
   <script defer src="sections.js?edition=photography"></script>
   <script defer src="motion.js"></script>
   <script defer src="navigation.js"></script>
   <script defer src="assets/photography-crosshair.js?viewfinder=page"></script>
   <script defer src="specular-renderer.js"></script>
-  <script defer src="specular.js"></script>
+  <script defer src="specular.js?scope=selected"></script>
 </head>
 <body id="top">
   <div class="chapter-wipe" hidden aria-hidden="true"></div>
@@ -45,7 +45,7 @@
       <div class="hero-caption">
         <h1 id="intro-title" lang="en">Light, Lens <i>&amp; Luna.</i></h1>
         <p>我是 Luna Lin，用镜头收集人、物和街角的光。</p>
-        <a class="work-link" href="#work">浏览作品</a>
+        <a class="work-link" data-specular href="#work">浏览作品</a>
       </div>
     </section>
     <div class="film-rule" aria-hidden="true"><span></span></div>
@@ -88,15 +88,15 @@
     <div class="series-shelf">
       <button class="series-cover" type="button" data-open-series="afterglow" aria-haspopup="dialog" aria-controls="series-dialog">
         <span class="series-image"><img src="assets/portrait.webp" alt="暖光中的侧面人像" loading="lazy" width="512" height="512"></span>
-        <span class="series-caption"><span><span lang="en">Afterglow</span><small>余温 · 人像习作</small></span><span class="series-open" aria-hidden="true">＋</span></span>
+        <span class="series-caption"><span><span lang="en">Afterglow</span><small>余温 · 人像习作</small></span><span class="series-open" data-specular aria-hidden="true">＋</span></span>
       </button>
       <button class="series-cover" type="button" data-open-series="forms" aria-haspopup="dialog" aria-controls="series-dialog">
         <span class="series-image"><img src="assets/amber.webp" alt="斜光中投下影子的琥珀色玻璃瓶" loading="lazy" width="512" height="512"></span>
-        <span class="series-caption"><span><span lang="en">Quiet forms</span><small>静物 · 光的轮廓</small></span><span class="series-open" aria-hidden="true">＋</span></span>
+        <span class="series-caption"><span><span lang="en">Quiet forms</span><small>静物 · 光的轮廓</small></span><span class="series-open" data-specular aria-hidden="true">＋</span></span>
       </button>
       <button class="series-cover" type="button" data-open-series="blue-hour" aria-haspopup="dialog" aria-controls="series-dialog">
         <span class="series-image"><img src="assets/street.webp" alt="骑车人穿过黄昏的街道" loading="lazy" width="512" height="512"></span>
-        <span class="series-caption"><span><span lang="en">Last light</span><small>日暮 · 城市漫游</small></span><span class="series-open" aria-hidden="true">＋</span></span>
+        <span class="series-caption"><span><span lang="en">Last light</span><small>日暮 · 城市漫游</small></span><span class="series-open" data-specular aria-hidden="true">＋</span></span>
       </button>
     </div>
   </div>
@@ -141,7 +141,7 @@
   </main>
   <footer class="colophon">
     <div><span>Luna Lin <i>·</i> 光的手记</span><small>示例作品集，影像由 AI 生成。</small></div>
-    <div class="edition-links"><a href="interiors/index.html">商业空间设计版</a> · <a href="#top">回到顶部</a></div>
+    <div class="edition-links"><a data-specular href="interiors/index.html">商业空间设计版</a> · <a data-specular href="#top">回到顶部</a></div>
   </footer>
   <div id="photography-crosshair" aria-hidden="true"></div>
 </body>
