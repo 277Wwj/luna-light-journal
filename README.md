@@ -4,7 +4,7 @@
 
 九张叠图在进入视野时自动展开，离开时收拢。取景十字线跟随鼠标贯穿整个摄影站，在导航、作品封面、服务选项和图集按钮上会显示四角对焦框与尺寸。首屏「浏览作品」、三个系列的圆形「＋」和页脚两个链接带有跟随指针的边缘高光。点开照片即可浏览所属系列。
 
-[![摄影作品集首页，黑色背景上的橙光人像和摄影叠图](showcase/homepage.jpg)](https://277wwj.github.io/luna-light-journal/)
+[![摄影作品集首页，星空中的橙光人像和摄影叠图](showcase/homepage.jpg)](https://277wwj.github.io/luna-light-journal/)
 
 ## 林岑 · 商业空间设计
 
@@ -30,7 +30,9 @@
 
 下载仓库后在浏览器中打开 `index.html`。商业空间设计版入口是 `interiors/index.html`。两版均为静态网站，脚本、图片与字体随仓库提供。
 
-摄影版的取景效果使用 React Bits 的 Crosshair 组件，通过 Preact 挂载到页面，在图集打开时随查看器置顶。修改 `crosshair/` 里的组件后，在该目录执行 `npm ci` 和 `npm run build` 即可更新发布用脚本。
+摄影版的背景使用 React Bits Galaxy。星光会随指针让开，点按会让星空短暂加速。系统开启“减少动态效果”时，星空保持静止。浏览器无法使用 WebGL 2 时会显示由同一着色器生成的静态星图。
+
+Galaxy 与全页取景准星 Crosshair 通过 Preact 挂载。修改 `crosshair/` 里的组件后，在该目录执行 `npm ci` 和 `npm run build` 即可更新发布用脚本。
 
 摄影版标有 `data-specular` 的元素共用一个 WebGL 渲染器，使用 React Bits SpecularButton 的着色器绘制高光。浏览器无法使用 WebGL 2 时会改用 CSS 渐变。[React Bits 许可](crosshair/REACT-BITS-LICENSE.md)
 
