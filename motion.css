@@ -1,46 +1,39 @@
-/* Each print approaches the final composition from a different depth and direction. */
-.print-coast    { --fly-x: 18%;  --fly-y: 100%; --turn: -9deg; }
-.print-shadow   { --fly-x: -15%; --fly-y: -80%; --turn: 8deg; }
-.print-dusk     { --fly-x: 115%; --fly-y: -55%; --turn: -10deg; }
-.print-street   { --fly-x: 95%;  --fly-y: 38%;  --turn: 7deg; }
-.print-stairs   { --fly-x: -95%; --fly-y: 54%;  --turn: -6deg; }
-.print-amber    { --fly-x: -82%; --fly-y: -70%; --turn: 9deg; }
-.print-portrait { --fly-x: 0%;   --fly-y: 4%;   --turn: 0deg; }
-.print-linen    { --fly-x: 82%;  --fly-y: -69%; --turn: -5deg; }
-.print-book     { --fly-x: -95%; --fly-y: -18%; --turn: 6deg; }
+/* Individual sheet offsets collect the spread around the cover in the center. */
+.photo-stack > :nth-child(1) { --fly-x: 18%;  --fly-y: 66%;  --turn: -7deg; }
+.photo-stack > :nth-child(2) { --fly-x: -18%; --fly-y: -48%; --turn: 5deg; }
+.photo-stack > :nth-child(3) { --fly-x: 115%; --fly-y: -32%; --turn: -6deg; }
+.photo-stack > :nth-child(4) { --fly-x: 95%;  --fly-y: 30%;  --turn: 5deg; }
+.photo-stack > :nth-child(5) { --fly-x: -90%; --fly-y: 49%;  --turn: -5deg; }
+.photo-stack > :nth-child(6) { --fly-x: -89%; --fly-y: -65%; --turn: 7deg; }
+.photo-stack > :nth-child(7) { --fly-x: 0%;   --fly-y: 3%;   --turn: 0deg; }
+.photo-stack > :nth-child(8) { --fly-x: 80%;  --fly-y: -65%; --turn: -4deg; }
+.photo-stack > :nth-child(9) { --fly-x: -97%; --fly-y: -7%;  --turn: 6deg; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero { --pitch: -64deg; --yaw: -125deg; --drop: 84px; --fold: -103deg; }
-  .hero-stage { perspective: 1300px; }
-  .hero.in-view .photo-stack {
-    animation: stack-turn 1.28s cubic-bezier(.16, .81, .17, 1) backwards,
-      var(--stack-cycle, turn-in-hand) 6.8s 1.65s ease-in-out infinite;
+  .hero-stage { perspective: 1300px; --stack-angle: -32deg; }
+  .hero-stage.stack-ready .photo-stack {
+    transition: transform .8s cubic-bezier(.16,.79,.19,1);
   }
-  .hero.in-view .print {
-    animation: spread-print 1.45s cubic-bezier(.2, .75, .16, 1) var(--delay, 0s) backwards,
-      var(--print-cycle, gather-prints) 6.8s 1.65s ease-in-out infinite;
+  .hero-stage.stack-ready .print {
+    transition: transform .84s cubic-bezier(.16,.79,.19,1) var(--delay,0s), translate .25s ease, box-shadow .25s ease;
+  }
+  .hero-stage[data-stack="folded"] .photo-stack {
+    transform: translateY(4%) rotateX(12deg) rotateY(var(--stack-angle)) scale(.79);
+  }
+  .hero-stage[data-stack="folded"] .print {
+    transform: translate(var(--fly-x,0%), var(--fly-y,0%)) rotate(var(--turn,0deg)) scale(.89);
+  }
+  .hero-stage.stack-ready[data-stack="folded"] .photo-stack { transition-duration: .38s; }
+  .hero-stage.stack-ready[data-stack="folded"] .print {
+    transition-duration: .38s, .25s, .25s;
+    transition-delay: 0s;
   }
   .hero.in-view .hero-caption > * {
     animation: rise-in .75s cubic-bezier(.18, .76, .25, 1) .24s backwards;
   }
   .hero.in-view .hero-caption p { animation-delay: .33s; }
   .hero.in-view .work-link { animation-delay: .42s; }
-  .hero.is-still .print, .hero.is-still .photo-stack,
-  .hero:has(.print:focus-visible) .print, .hero:has(.print:focus-visible) .photo-stack,
-  .hero-caption > :focus-visible { animation: none; }
-
-  .motion-toggle:not([hidden]) {
-    position: absolute; right: 0; top: 100%; z-index: 2;
-    display: inline-flex; align-items: center; gap: .42rem;
-    min-height: 32px; padding: .25rem .5rem; background: var(--ink); color: #bcbab4;
-    border: 0; border-radius: 3px;
-  }
-  .motion-toggle b { font-size: .8rem; font-weight: 400; }
-  .motion-toggle span { width: 8px; height: 9px; border-inline: 2px solid currentColor; }
-  .hero.is-still .motion-toggle span {
-    height: 0; width: 0; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: currentColor;
-  }
-  .motion-toggle:hover, .motion-toggle:focus-visible { color: var(--orange); }
+  .hero.in-view .hero-caption > :focus-visible { animation: none; }
 
   .film-rule.in-view { animation: expose-rule .68s ease-out backwards; }
   .film-rule.in-view span { animation: expose-ticks .45s .28s backwards; }
@@ -59,8 +52,7 @@
   .series-cover:focus-visible .series-image { animation: none; }
 }
 @media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
-  .hero { --pitch: -34deg; --yaw: -64deg; --drop: 30px; --fold: -36deg; }
-  .motion-toggle:not([hidden]) { right: 2%; top: calc(105% - 3px); }
+  .hero-stage { --stack-angle: -16deg; }
   .about-tile.in-view { animation-delay: 0s; }
   .series-cover { --print-angle: -1.4deg; }
   .service-rack.in-view button { animation: deal-card .65s ease-out backwards; }
@@ -73,35 +65,6 @@
       animation-range: entry 0% entry 90%;
     }
   }
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .hero-stage:hover {
-    --stack-cycle: none;
-    --print-cycle: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .motion-toggle { display: none; }
-}
-@keyframes turn-in-hand {
-  0%, 44%, 100% { transform: none; }
-  65% { transform: rotateX(-12deg) rotateY(var(--fold)) scale(.84); }
-  85% { transform: rotateX(2deg) rotateY(4deg) scale(1.015); }
-}
-@keyframes gather-prints {
-  0%, 44%, 100% { transform: none; }
-  65% { transform: translate(var(--fly-x), var(--fly-y)) rotate(var(--turn)) scale(.86); }
-  85% { transform: translate(calc(var(--fly-x) * -.045), calc(var(--fly-y) * -.045)); }
-}
-@keyframes stack-turn {
-  from { opacity: .12; filter: blur(4px); transform: translateY(var(--drop)) rotateX(var(--pitch)) rotateY(var(--yaw)) scale(.72); }
-  65% { opacity: 1; filter: blur(0); }
-  to { transform: none; }
-}
-@keyframes spread-print {
-  from { transform: translate(var(--fly-x), var(--fly-y)) rotate(var(--turn)) scale(.82); }
-  74% { transform: translate(calc(var(--fly-x) * -.07), calc(var(--fly-y) * -.07)); }
-  to { transform: none; }
 }
 @keyframes rise-in {
   from { opacity: 0; transform: translateY(36px); }

@@ -1,25 +1,29 @@
-# 光的手记 · Luna Light Journal
+# 林岑 · 商业空间设计
 
-一个以人像、静物和街头光影为主题的交互摄影作品集。点开首屏叠放的九张照片，可以从任意一张进入它所属的系列。
+商业空间设计师的个人作品集。点选首屏的空间图，或从案例列表进入项目，可查看每个方案的设计问题、空间回应和三张概念图。
 
-**[打开在线演示](https://277wwj.github.io/luna-light-journal/)** · [直达精选作品](https://277wwj.github.io/luna-light-journal/#work)
+**[打开商业空间设计版](https://277wwj.github.io/luna-light-journal/)** · [浏览空间案例](https://277wwj.github.io/luna-light-journal/#work) · [查看上一版摄影作品集](https://277wwj.github.io/luna-light-journal/photography/)
 
-[![网站首屏，橙光人像与静物照片叠放在黑色背景上，下方是 Light, Lens & Luna. 标题](showcase/homepage.jpg)](https://277wwj.github.io/luna-light-journal/)
+[![林岑商业空间设计作品集首屏，钴蓝色书店、陶土色餐厅与办公工作室的空间图叠放展开](showcase/spatial-design.jpg)](https://277wwj.github.io/luna-light-journal/)
 
-## 体验
+## 空间案例
 
-- **叠图首屏**　九张照片翻转、收拢、展开。将鼠标移入即可选图，右下角可以暂停动画。
-- **沉浸图集**　照片从缩略图的位置展开，用左右方向键翻阅，按 Esc 收回到原处。
-- **章节切换**　点击导航，带橙边的暗色幕片带出下一节。手机滚动时，服务卡随手势逐渐翻正。
+| 概念项目 | 设计问题 | 方案 |
+| --- | --- | --- |
+| 折光书店 · Fold Bookshop | 怎样让初次到访的读者找到浏览方向？ | 低矮的钴蓝陈列岛保持入口视线通透，周边木书架组织环形路径。 |
+| 炉间餐厅 · Hearth Dining | 如何兼顾观看烹饪与出餐通行？ | 铜色操作台居中，外围餐桌与炉台之间留出连续的服务通道。 |
+| 间序工作室 · Interval Studio | 如何让讨论与专注工作同时进行？ | 半透明玻璃区分两种活动，让自然光进入内侧工位。 |
 
-网站支持键盘导航、手机触屏和系统的“减少动态效果”设置。
+## 浏览方式
 
-## 在本地运行
+首屏叠图在进入视野时自动展开，停留时可直接选图。向下滚动离开时，图片会收拢。项目图集支持点按和左右方向键翻页，按 Esc 可以回到刚才选中的图。系统开启“减少动态效果”时，叠图保持静态展开。
 
-下载仓库后，在浏览器中打开 `index.html` 即可浏览。页面使用原生 HTML、CSS 和 JavaScript，照片与字体均随仓库提供。
+## 本地运行
 
-## 素材与设计
+下载仓库后在浏览器中打开 `index.html`。摄影版入口是 `photography/index.html`。两版均使用原生 HTML、CSS 和 JavaScript，图片与字体随仓库提供。
 
-Luna Lin 是示例摄影师，九张作品图像由 AI 生成。版式与动效参考了 Oversight 的作品集模板。[Campione 原站](https://ovo-campione.webflow.io/)
+## 关于素材
 
-英文字体使用 Instrument Serif，按 SIL Open Font License 1.1 分发。[字体许可](assets/instrument-serif-LICENSE.txt)
+林岑与 Luna Lin 均为示例人物。空间案例为概念方案，图像由 AI 生成。叠图和章节动效的起点是对 Oversight 作品集模板的设计研究。[Campione 原站](https://ovo-campione.webflow.io/)
+
+英文字体 Instrument Serif 按 SIL Open Font License 1.1 分发。[字体许可](assets/instrument-serif-LICENSE.txt)
