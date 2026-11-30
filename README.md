@@ -40,6 +40,8 @@
 
 摄影版标有 `data-specular` 的元素共用一个 WebGL 渲染器，使用 React Bits SpecularButton 的着色器绘制高光。浏览器无法使用 WebGL 2 时会改用 CSS 渐变。[React Bits 许可](crosshair/REACT-BITS-LICENSE.md)
 
+首屏英文标题与中文简介使用 React Bits StrokeText 的逐字描边和填色效果。修改文字动效后，在 `crosshair/` 执行 `npm ci` 和 `npm run build` 可重新生成发布脚本。[GSAP 许可](https://gsap.com/standard-license)
+
 ## 关于素材
 
 林岑与 Luna Lin 均为示例人物。空间案例为概念方案，图像由 AI 生成。叠图和章节动效的起点是对 Oversight 作品集模板的设计研究。[Campione 原站](https://ovo-campione.webflow.io/)

@@ -2,9 +2,10 @@
   "name": "luna-photography-crosshair",
   "private": true,
   "scripts": {
-    "build": "esbuild photography-crosshair=mount.jsx photography-prism=prism-mount.jsx --bundle --jsx=automatic --jsx-import-source=preact --alias:react=preact/compat --target=es2020 --minify --outdir=../assets"
+    "build": "esbuild photography-crosshair=mount.jsx photography-prism=prism-mount.jsx photography-stroke-text=mount-stroke.jsx --bundle --jsx=automatic --jsx-import-source=preact --alias:react=preact/compat --target=es2020 --minify --outdir=../assets"
   },
   "dependencies": {
+    "gsap": "3.15.1",
     "preact": "^10.0.0"
   },
   "devDependencies": {
